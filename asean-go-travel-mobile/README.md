@@ -1,6 +1,8 @@
 # ASEAN Go Travel mobile app
 
-Flutter frontend for the existing Laravel API: senior-focused trip planning, itineraries, budgets, saved trips and simulated flight/hotel bookings. Deep teal, ivory and gold are shared across all screens. English/Bahasa Melayu and adjustable text sizes are included. Read [the design and HCI rationale](docs/DESIGN.md).
+> 📘 Features, screenshots and the full overview are in the [main README](../README.md).
+
+Flutter frontend for the existing Laravel API: senior-focused trip planning, itineraries, budgets, saved trips, local-currency prices, named restaurants and sights, and printable flight/hotel bookings. Deep teal, ivory and gold are shared across all screens. English/Bahasa Melayu and adjustable text sizes are included. Read [the design and HCI rationale](docs/DESIGN.md).
 
 ## Start the backend
 
@@ -52,7 +54,7 @@ Tests use fake API responses and in-memory session storage. No external travel r
 
 - Planning can take several minutes; a loading message explains the work and prevents repeated submit taps. After an ambiguous generation timeout, check My trips before generating again.
 - Flight and hotel confirmations are separate. A saved plan is not a confirmed booking. Prices and inventory are refreshed by the backend before confirmation.
-- A quote expires after five minutes. Explicit simulation acknowledgement is mandatory. Retry a lost booking response from the same review screen to preserve its idempotency key and details; never generate another key automatically.
+- A quote expires after five minutes. The traveller must tick the confirmation box before booking. Retry a lost booking response from the same review screen to preserve its idempotency key and details; never generate another key automatically.
 - Laravel currently allows five planning/quote/booking/refresh/cancellation requests per minute per user. HTTP 429 displays the wait time.
 - Password-recovery and verification links use the backend mail transport. Its default log transport does not deliver email to an inbox.
 - Existing itinerary content keeps the language it was generated in. Backend field-validation messages may still be English. Main interface copy and native dialogs are bilingual.
