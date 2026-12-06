@@ -1,0 +1,3 @@
+[submodule "asean-go-travel-backend"]
+	path = asean-go-travel-backend
+	url = https://github.com/WhoItsuki/asean-go-travel-backend.git

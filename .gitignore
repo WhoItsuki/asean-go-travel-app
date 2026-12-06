@@ -1,0 +1,17 @@
+# Local working files, backups (may contain user data) and documents
+/tmp/
+/output/
+/Claude outputs/
+*.pdf
+*.docx
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+/.claude/
+
+# Build output and logs
+asean-go-travel-mobile/build/
+asean-go-travel-mobile/test-output.txt
+*.log
