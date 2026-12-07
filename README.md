@@ -18,7 +18,7 @@ Plan a trip, see the whole cost in ringgit *and* local money, follow a day-by-da
 [![Languages](https://img.shields.io/badge/languages-English%20%7C%20Bahasa%20Melayu-E3BE69)](#-designed-for-senior-travellers)
 [![Text size](https://img.shields.io/badge/text%20size-up%20to%20200%25-183A36)](#-designed-for-senior-travellers)
 [![App tests](https://img.shields.io/badge/app%20tests-66%20passing-2E7D32?logo=flutter)](#-testing)
-[![API tests](https://img.shields.io/badge/API%20tests-89%20passing-2E7D32?logo=laravel)](#-testing)
+[![API tests](https://img.shields.io/badge/API%20tests-91%20passing-2E7D32?logo=laravel)](#-testing)
 [![Last commit](https://img.shields.io/github/last-commit/WhoItsuki/asean-go-travel-app?color=14574F)](https://github.com/WhoItsuki/asean-go-travel-app/commits/main)
 
 [Features](#-features) · [Screenshots](#-screenshots) · [Tech stack](#-tech-stack) · [Getting started](#-getting-started) · [Project structure](#-project-structure) · [Testing](#-testing)
@@ -197,7 +197,15 @@ php artisan migrate --seed
 php artisan serve --host=0.0.0.0 --port=8000
 ```
 
-Create an administrator for the web portal with `php artisan admin:create`, then open http://127.0.0.1:8000/admin/login. See the [backend README](asean-go-travel-backend/laravel/README.md) for every setting.
+Create an administrator for the web portal with `php artisan admin:create`, then open http://127.0.0.1:8000/admin/login.
+
+**Sample admin for local demos:** set `SAMPLE_ADMIN_PASSWORD` (12+ characters) in your `.env`, then run
+
+```bash
+php artisan db:seed --class=SampleAdminSeeder
+```
+
+and sign in as `admin@aseango.test` with that password. The seeder only runs when `APP_ENV=local`, and the password is never stored in the repository. See the [backend README](asean-go-travel-backend/laravel/README.md) for every setting.
 
 ### 3. Run the mobile app
 
@@ -230,6 +238,7 @@ Then **register a traveller account in the app**. Mobile accounts are separate f
 | Setting | Purpose | Default |
 |---|---|---|
 | `GEMINI_API_KEY` | Enables AI itineraries; leave empty for template plans | *(empty)* |
+| `SAMPLE_ADMIN_EMAIL` / `SAMPLE_ADMIN_PASSWORD` | Local sample administrator created by `SampleAdminSeeder` | `admin@aseango.test` / *(empty)* |
 | `LIVE_EXCHANGE_RATES` | Fetch daily display rates from Frankfurter | `true` |
 | `FRONTEND_ORIGINS` | Browser origins allowed by CORS | `http://localhost:5173,http://127.0.0.1:5173` |
 | `DB_CONNECTION`, `DB_*` | Database; set `mysql` and your credentials for MySQL | `sqlite` |
@@ -273,7 +282,7 @@ flutter test                      # 66 tests
 
 # Backend
 cd asean-go-travel-backend/laravel
-php artisan test                  # 89 tests
+php artisan test                  # 91 tests
 ```
 
 Tests use fake API responses and an in-memory database. No real bookings, payments or paid API calls happen. They cover narrow screens at normal and 200% text, contrast, booking safety, currency maths, highlighting and named-place itineraries.
