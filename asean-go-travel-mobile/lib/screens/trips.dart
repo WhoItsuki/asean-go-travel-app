@@ -647,7 +647,7 @@ class _TripDetailScreenState extends State<TripDetailScreen> {
     final costs = (trip['cost_breakdown'] as Json?) ?? {};
     final weather = (trip['weather'] as Json?) ?? {};
     final eligible =
-        ['local-sandbox', 'duffel-test'].contains(trip['data_source']) &&
+        trip['data_source'] == 'local-sandbox' &&
         trip['status'] != 'cancelled' &&
         !(DateTime.tryParse('${trip['start_date']}') ?? DateTime(2000))
             .isBefore(DateUtils.dateOnly(DateTime.now()));

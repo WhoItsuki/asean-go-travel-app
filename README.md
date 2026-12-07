@@ -151,7 +151,7 @@ Read the full [design and HCI rationale](asean-go-travel-mobile/docs/DESIGN.md).
 | AI | Google Gemini (tool calling + structured JSON output) |
 | Weather | [Open-Meteo](https://open-meteo.com) forecast API |
 | Exchange rates | [Frankfurter](https://frankfurter.dev) (European Central Bank rates) |
-| Travel inventory | Built-in local travel provider (airlines, hotels, prices, availability) with optional Duffel integration |
+| Travel inventory | Built-in flights and hotels (3 airlines, 3 hotel levels, 10 seats per flight and 10 rooms per hotel night) |
 | Artwork | Python + Pillow scripts that draw the city and scene illustrations |
 
 ### 🏗️ How it fits together
